@@ -241,6 +241,14 @@ function UploadPrintCard({
                 .from('submissions')
                 .select('*')
 
+            // Print source filter
+            if (printSource !== "all") {
+                uploadQuery = uploadQuery.eq(
+                    'printed_from',
+                    printSource
+                )
+            }
+
 
             if (startDate) {
 

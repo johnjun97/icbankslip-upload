@@ -40,6 +40,10 @@ export default function useMonitorStats(
                 head: true
             })
 
+        if (cardPrintSource !== "all") {
+            query = query.eq('printed_from', cardPrintSource)
+        }
+
         query = applyDateRange(
             query,
             'created_at',
@@ -80,6 +84,10 @@ export default function useMonitorStats(
                 ic_back_path,
                 bank_slip_paths
             `)
+
+        if (cardPrintSource !== "all") {
+            query = query.eq('printed_from', cardPrintSource)
+        }
 
         query = applyDateRange(
             query,

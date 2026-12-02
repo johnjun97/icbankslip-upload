@@ -133,7 +133,11 @@ export default function useMonitorChart(
                     (!start || uploadDate >= start) &&
                     (!end || uploadDate < end)
 
-                if (uploadInRange) {
+                const correctSource =
+                    printSource === 'all' ||
+                    item.printed_from === printSource
+
+                if (uploadInRange && correctSource) {
                     const dateKey = getDateKey(uploadDate)
 
                     if (!grouped[dateKey]) {

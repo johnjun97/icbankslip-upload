@@ -58,3 +58,7 @@ update version in package.json
 # [1.1.12] - 20261114
 
 - fixed vercel push issue, fix date range variables in export function
+
+# [1.1.13] - 20261202
+
+- fix monitor page filter for different branch & export button
