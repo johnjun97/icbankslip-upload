@@ -86,26 +86,36 @@ function Monitor() {
 
     const loadPrintSources = async () => {
 
-        const { data, error } = await supabase
-            .from('submissions')
-            .select('printed_from')
-            .not('printed_from', 'is', null)
+        let allData = []
+        let from = 0
+        const batchSize = 1000
 
-        if (error) {
-            debugError(
-                "Load print sources error:",
-                error
-            )
-            return
+        while (true) {
+
+            const { data, error } = await supabase
+                .from('submissions')
+                .select('printed_from')
+                .not('printed_from', 'is', null)
+                .range(from, from + batchSize - 1)
+
+            if (error) {
+                debugError("Load print sources error:", error)
+                return
+            }
+
+            allData = [...allData, ...data]
+
+            if (data.length < batchSize) break
+
+            from += batchSize
         }
 
-
         const uniqueSources = [
-            ...new Set(
-                data.map(item => item.printed_from)
-            )
+            ...new Set(allData.map(item => item.printed_from))
         ]
 
+        console.log("Total records:", allData.length)
+        console.log("Unique sources:", uniqueSources)
 
         setPrintSources(uniqueSources)
 

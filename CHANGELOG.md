@@ -62,3 +62,7 @@ update version in package.json
 # [1.1.13] - 20261202
 
 - fix monitor page filter for different branch & export button
+
+# [1.1.14] - 20261218 
+
+- Fix print source filter missing records due to Supabase 1000-row limit
